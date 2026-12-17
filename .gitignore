@@ -4,3 +4,5 @@ samconfig.toml
 .env*
 *.pem
 sim-report.log
+dist/
+site.zip

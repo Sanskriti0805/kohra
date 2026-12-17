@@ -4,6 +4,8 @@
 
 On 16 December 2025, a crash in dense fog on the Yamuna Expressway became a [19-vehicle pile-up that killed 13 people](https://timesofindia.indiatimes.com/city/agra/13-burnt-to-death-on-yamuna-e-way-as-19-vehicles-caught-in-pile-up-due-to-fog/articleshow/126014801.cms). Vehicles kept arriving at a crash their drivers could not see.
 
+**Live:** https://live.d2nmit0c46887e.amplifyapp.com
+
 Kohra is meant for bus and truck operators on that road. It runs in a phone's browser.
 
 ## How it works
@@ -20,6 +22,7 @@ The decisions are plain, tested rules (`src/engine.mjs`). There is no AI in them
 - **It never says the road is clear.** No warning only means nothing has been reported.
 - **Traffic moving again cannot close a crash.** Only an operator can.
 - **Reports that arrive together become one incident.** Each change is saved only if nobody else changed it first.
+- **A stop is resent until it is confirmed.** One vehicle still counts once.
 - **Every check-in repeats the current warning,** so one lost message is not fatal.
 - **A parked phone cannot raise a warning.** The vehicle must have been moving on this road in the last minute.
 
@@ -47,6 +50,23 @@ It helps less in extreme fog. At 30 m visibility with 30% of vehicles using it, 
 | Lambda | Runs the rules and sends the warnings |
 | DynamoDB | Positions in 1 km cells, and incidents. Positions are set to expire after an hour |
 | Amplify Hosting | The website |
+
+### Measured on AWS
+
+From a laptop in India to the service in Sydney, on 17 December 2026 (`sim/live-check.mjs`):
+
+- In the 20-round run, the median time from a vehicle reporting a stop to the one behind being warned was about 0.4 seconds. The slowest was 0.6 seconds. This does not include the time a phone takes to notice the stop.
+- In that run, none of the 40 warnings were missed, and no vehicle that had passed or was on the other side was warned.
+- With 30 vehicles reporting at once, five times over, all 150 reports were confirmed, each time as one incident. New AWS accounts can run only 10 functions at once, so AWS dropped many first attempts and the phones resent them.
+
+## Deploy it
+
+Needs the AWS CLI, SAM CLI and Python.
+
+```
+sam deploy --guided --stack-name kohra --capabilities CAPABILITY_IAM
+bash scripts/deploy-site.sh
+```
 
 ## Run it
 
