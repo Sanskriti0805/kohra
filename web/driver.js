@@ -19,7 +19,7 @@ function connect(onMessage, onState) {
 }
 
 const trip = newTrip();
-let here = null, alert = null, alertAt = 0, spoken = '', online = false, send, offRoad = false, pendingStop = false;
+let here = null, alert = null, alertAt = 0, spoken = '', online = false, send, offRoad = false, pendingStop = false, stopSentAt = 0;
 
 const TEXT = {
   slow: ['आगे गाड़ी रुकी है। धीरे चलें।', 'A vehicle has stopped ahead. Slow down now.'],
@@ -62,12 +62,18 @@ function onMessage(m) {
   if (m.type === 'alert') { alert = m; alertAt = Date.now(); offRoad = false; }
   if (m.type === 'nothing-known') { alert = null; spoken = ''; offRoad = false; }
   if (m.type === 'off-road') { alert = null; offRoad = true; }
+  if (m.type === 'reported' || m.type === 'not-counted') pendingStop = false;
   if (m.type === 'reported') $('report').textContent = 'Reported. Move away from the road if you can. Call 112.';
   if (m.type === 'not-counted') $('report').textContent = 'Not sent: you were not driving just now';
   render();
 }
 const body = () => ({ trip, lat: here.lat, lon: here.lon, heading: here.heading, speed: here.speed });
-const sendStop = () => { pendingStop = !send({ type: 'stopped', ...body() }); };
+// A stop is resent until the service confirms it. Repeats are harmless: one vehicle counts once.
+function sendStop() {
+  pendingStop = true;
+  stopSentAt = Date.now();
+  send({ type: 'stopped', ...body() });
+}
 
 const detect = createStopDetector();
 let checkedInAt = 0;
@@ -75,8 +81,8 @@ function onPosition(p) {
   const heading = p.speed > 5 ? p.heading : here?.heading; // a still phone has no heading, so keep the last one
   here = { ...p, heading };
   if (detect(Date.now(), p.speed)) sendStop();
-  if (pendingStop && online) sendStop();
   if (Date.now() - checkedInAt >= 5000 && send({ type: 'check-in', ...body() })) checkedInAt = Date.now();
+  if (p.speed >= 20) pendingStop = false;
   if (p.speed >= 20) $('report').textContent = 'I have stopped on the road';
   render();
 }
@@ -137,5 +143,8 @@ $('report').onclick = () => { if (here) sendStop(); };
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && here) navigator.wakeLock?.request('screen').catch(() => {});
 });
-setInterval(render, 500);
+setInterval(() => {
+  if (pendingStop && Date.now() - stopSentAt >= 2000) sendStop();
+  render();
+}, 500);
 if (demo) { $('english').textContent = 'This drives a pretend car on the real Yamuna Expressway. Sound on.'; $('hindi').textContent = 'डेमो'; $('start').textContent = 'Start the demo'; }
