@@ -1,0 +1,16 @@
+{
+  "name": "kohra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node local/server.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "simulate": "node sim/report.mjs"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-apigatewaymanagementapi": "^3",
+    "@aws-sdk/client-dynamodb": "^3",
+    "@aws-sdk/lib-dynamodb": "^3",
+    "ws": "^8"
+  }
+}
