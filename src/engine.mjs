@@ -59,7 +59,7 @@ export function createEngine({ road, store, send, now = Date.now, rules = RULES 
     const at = now();
     const before = await store.getTrip(here.trip);
     const v = { ...here, conn, at, movedAt: here.speed >= rules.movingSpeed ? at : before?.movedAt ?? null };
-    await store.putVehicle(v);
+    await store.putVehicle(v, before);
 
     let { incidents } = await store.readIncidents(v.dir);
     incidents = incidents.filter(alive);
@@ -91,7 +91,7 @@ export function createEngine({ road, store, send, now = Date.now, rules = RULES 
     if (!before?.movedAt || before.dir !== here.dir || at - before.movedAt > rules.movedWithin) {
       return send(conn, { type: 'not-counted', reason: 'not-moving-recently' });
     }
-    await store.putVehicle({ ...here, conn, at, movedAt: before.movedAt });
+    await store.putVehicle({ ...here, conn, at, movedAt: before.movedAt }, before);
     if (road.isQuiet(here.m)) return send(conn, { type: 'not-counted', reason: 'toll-plaza' });
 
     const outcome = await change(here.dir, (list) => {

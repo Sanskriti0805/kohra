@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kohra: warn the vehicles behind</title>
+  <meta name="description" content="When a vehicle stops suddenly in fog, Kohra warns the ones coming up behind it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&family=Mukta:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>In fog, drivers hit crashes they cannot see.</h1>
+  <p class="lead">On 16 December 2025, vehicles on the Yamuna Expressway kept driving into a pile-up hidden by fog. Thirteen people died. Kohra warns the drivers behind within seconds.</p>
+  <div class="actions"><a class="button" href="driver.html?demo">Try a demo drive</a><a class="button quiet" href="driver.html">Open the driver screen</a></div>
+
+  <section>
+    <h2>The same fog, the same traffic</h2>
+    <p class="gap">A simulated pile-up with 50 metres of visibility. Vehicles drive from right to left, towards a crash at the left edge.</p>
+    <div class="strip"><header><span>Without Kohra</span><span class="count" id="count-a"></span></header><canvas id="a" role="img" aria-label="Simulated road without Kohra"></canvas></div>
+    <div class="strip"><header><span>With Kohra in 30% of vehicles</span><span class="count" id="count-b"></span></header><canvas id="b" role="img" aria-label="Simulated road with Kohra"></canvas></div>
+    <div class="scale"><span>Crash</span><span>2.5 km behind</span></div>
+    <div class="actions"><button id="play">Play</button><input id="time" type="range" min="0" value="0" step="0.1" aria-label="Time in the replay"><span class="count" id="clock"></span></div>
+    <p class="muted gap"><span class="key" style="background:#dfe7ea;outline:1px solid var(--muted)"></span>Driving &nbsp; <span class="key" style="background:var(--amber)"></span>Warned &nbsp; <span class="key" style="background:#ff4b59"></span>Crashed</p>
+  </section>
+
+  <section>
+    <h2>How much it helps</h2>
+    <p class="gap" id="summary"></p>
+    <div class="scroll"><table><thead><tr><th>Vehicles using Kohra</th><th>Crashes after the first</th><th>At 40 km/h or more</th><th>First warning</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="muted gap">This is a simulation, not a road trial. It assumes 3 in 10 drivers ignore the warning, and includes GPS error and network delay. The assumptions are listed in the code.</p>
+  </section>
+
+  <section>
+    <h2>What it will not do</h2>
+    <p class="gap">Kohra never says a road is clear. It only knows about stops that a phone has reported, so no warning means only that nothing has been reported.</p>
+    <p class="muted gap">Road shape from OpenStreetMap contributors, under the ODbL.</p>
+  </section>
+</main>
+<script type="module" src="replay.js"></script>
+</body>
+</html>

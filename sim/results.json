@@ -1,0 +1,150 @@
+{
+  "runs": 100,
+  "assume": {
+    "visibility": 50,
+    "lanes": 3,
+    "vehiclesPerHour": 900,
+    "cruiseKmh": [
+      55,
+      85
+    ],
+    "reaction": 1.5,
+    "warnedReaction": 1,
+    "heeds": 0.7,
+    "heedDelay": [
+      1,
+      4
+    ],
+    "warnedKmh": 30,
+    "hardestBraking": [
+      4.5,
+      6.5
+    ],
+    "easyBraking": 2,
+    "networkDelay": [
+      0.3,
+      1.5
+    ],
+    "gpsError": 8,
+    "checkInEvery": 5,
+    "vehicleLength": 7,
+    "duration": 300,
+    "crashAt": 20
+  },
+  "main": [
+    {
+      "adoption": 0,
+      "crashes": 19.9,
+      "severe": 8.6,
+      "fewerCrashesPct": 0,
+      "runsWorseThanNoApp": 0,
+      "medianSecondsToFirstWarning": null
+    },
+    {
+      "adoption": 0.1,
+      "crashes": 15.6,
+      "severe": 7,
+      "fewerCrashesPct": 22,
+      "runsWorseThanNoApp": 0,
+      "medianSecondsToFirstWarning": 26.4
+    },
+    {
+      "adoption": 0.3,
+      "crashes": 9,
+      "severe": 4.5,
+      "fewerCrashesPct": 55,
+      "runsWorseThanNoApp": 0,
+      "medianSecondsToFirstWarning": 2.8
+    },
+    {
+      "adoption": 0.6,
+      "crashes": 4.6,
+      "severe": 2.4,
+      "fewerCrashesPct": 77,
+      "runsWorseThanNoApp": 0,
+      "medianSecondsToFirstWarning": 2.4
+    },
+    {
+      "adoption": 1,
+      "crashes": 2.1,
+      "severe": 1.2,
+      "fewerCrashesPct": 90,
+      "runsWorseThanNoApp": 0,
+      "medianSecondsToFirstWarning": 2.1
+    }
+  ],
+  "visibility": [
+    {
+      "visibility": 30,
+      "adoption": 0,
+      "crashes": 44.2,
+      "severe": 32.9,
+      "fewerCrashesPct": 0,
+      "runsWorseThanNoApp": 0,
+      "medianSecondsToFirstWarning": null
+    },
+    {
+      "visibility": 30,
+      "adoption": 0.3,
+      "crashes": 32.1,
+      "severe": 22.9,
+      "fewerCrashesPct": 27,
+      "runsWorseThanNoApp": 10,
+      "medianSecondsToFirstWarning": 2.8
+    },
+    {
+      "visibility": 50,
+      "adoption": 0,
+      "crashes": 19.9,
+      "severe": 8.6,
+      "fewerCrashesPct": 0,
+      "runsWorseThanNoApp": 0,
+      "medianSecondsToFirstWarning": null
+    },
+    {
+      "visibility": 50,
+      "adoption": 0.3,
+      "crashes": 9,
+      "severe": 4.5,
+      "fewerCrashesPct": 55,
+      "runsWorseThanNoApp": 0,
+      "medianSecondsToFirstWarning": 2.8
+    },
+    {
+      "visibility": 80,
+      "adoption": 0,
+      "crashes": 1.5,
+      "severe": 0.6,
+      "fewerCrashesPct": 0,
+      "runsWorseThanNoApp": 0,
+      "medianSecondsToFirstWarning": null
+    },
+    {
+      "visibility": 80,
+      "adoption": 0.3,
+      "crashes": 1.1,
+      "severe": 0.5,
+      "fewerCrashesPct": 26,
+      "runsWorseThanNoApp": 3,
+      "medianSecondsToFirstWarning": 2.8
+    },
+    {
+      "visibility": 120,
+      "adoption": 0,
+      "crashes": 0.7,
+      "severe": 0.6,
+      "fewerCrashesPct": 0,
+      "runsWorseThanNoApp": 0,
+      "medianSecondsToFirstWarning": null
+    },
+    {
+      "visibility": 120,
+      "adoption": 0.3,
+      "crashes": 0.7,
+      "severe": 0.5,
+      "fewerCrashesPct": 3,
+      "runsWorseThanNoApp": 2,
+      "medianSecondsToFirstWarning": 2.8
+    }
+  ]
+}

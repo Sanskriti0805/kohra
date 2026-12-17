@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createStopDetector } from '../web/detect.mjs';
+import { createStopDetector } from '../src/detect.mjs';
 
 const feed = (speeds) => { const push = createStopDetector(); return speeds.map((v, i) => push(i * 1000, v)).filter(Boolean); };
 
