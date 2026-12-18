@@ -19,6 +19,7 @@ const detail = (i) => `${i.reports === 1 ? '1 vehicle' : `${i.reports} vehicles`
 if (!plaza || !to) {
   $('where').textContent = 'Choose a toll plaza and direction';
   $('choose').hidden = false;
+  $('sign').hidden = true;
   for (const p of road.plazas) {
     for (const dir of Object.keys(TOWARDS)) {
       const link = document.createElement('a');
