@@ -129,5 +129,14 @@ export function createEngine({ road, store, send, now = Date.now, rules = RULES 
     return false;
   }
 
-  return { checkIn, stopped, clear, leave: (conn) => store.removeConnection(conn) };
+  // For toll booth screens: what is reported between here and `range` metres ahead.
+  async function incidentsAhead(dir, m, range) {
+    const { incidents } = await store.readIncidents(dir);
+    return incidents.filter(alive)
+      .map((i) => ({ level: i.level, distance: Math.round(road.ahead(dir, m, i.m)), reports: i.signals.length, minutes: Math.floor((now() - i.startedAt) / 60_000) }))
+      .filter((i) => i.distance > 0 && i.distance <= range)
+      .sort((a, b) => a.distance - b.distance);
+  }
+
+  return { checkIn, stopped, clear, incidentsAhead, leave: (conn) => store.removeConnection(conn) };
 }

@@ -2,7 +2,9 @@
 const R = 6371000;
 const rad = (d) => (d * Math.PI) / 180;
 
-export function createRoad({ name, forward, backward, quietZones = [], points }) {
+const PLAZA_QUEUE = 500; // metres either side of a toll plaza where stopping is normal
+
+export function createRoad({ name, forward, backward, quietZones = [], plazas = [], points }) {
   const lat0 = rad(points[0][0]);
   const xy = ([lat, lon]) => [R * rad(lon) * Math.cos(lat0), R * rad(lat)];
   // Local scale: correct east-west distance for each segment's own latitude.
@@ -57,6 +59,12 @@ export function createRoad({ name, forward, backward, quietZones = [], points })
     name, length, directions: [forward, backward], snap, at, sign,
     // Positive when `to` is still ahead of a vehicle at `from`.
     ahead: (dir, from, to) => sign(dir) * (to - from),
-    isQuiet: (m) => quietZones.some(([a, b]) => m >= a && m <= b),
+    isQuiet: (m) => quietZones.some(([a, b]) => m >= a && m <= b) || plazas.some((p) => Math.abs(m - p.m) <= PLAZA_QUEUE),
+    plazas,
+    // How far a toll booth screen should look: up to the next plaza, or the end of the road.
+    toNextPlaza(dir, m) {
+      const gaps = plazas.map((p) => sign(dir) * (p.m - m)).filter((d) => d > PLAZA_QUEUE);
+      return gaps.length ? Math.min(...gaps) : sign(dir) > 0 ? length - m : m;
+    },
   };
 }

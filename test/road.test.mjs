@@ -21,3 +21,11 @@ test('rejects places off the road, crossing it, or without a heading', () => {
   assert.equal(road.snap({ ...p, heading: p.heading + 90 }), null);
   assert.equal(road.snap({ ...p, heading: undefined }), null);
 });
+test('toll plazas are quiet zones, and screens look as far as the next plaza', () => {
+  assert.deepEqual(road.plazas.map((p) => p.id), ['jewar', 'mathura', 'agra']);
+  assert.equal(road.isQuiet(94_600), true);
+  assert.equal(road.isQuiet(96_000), false);
+  assert.equal(road.toNextPlaza('noida', 150_100), 55_200);
+  assert.equal(road.toNextPlaza('agra', 150_100), road.length - 150_100);
+  assert.equal(road.toNextPlaza('noida', 38_400), 38_400);
+});

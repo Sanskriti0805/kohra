@@ -33,9 +33,29 @@
   </section>
 
   <section>
+    <h2>Try it with two phones</h2>
+    <p class="gap">One phone is the vehicle ahead and the other is 1.8 km behind. Stop the first, and the second is warned aloud in Hindi.</p>
+    <div class="actions">
+      <a class="button" href="driver.html?pair=new">Start on the first phone</a>
+      <form class="join" action="driver.html">
+        <label for="code">Code from the first phone</label>
+        <input id="code" name="pair" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required>
+        <input type="hidden" name="role" value="behind">
+        <button class="quiet">Join on the second phone</button>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <h2>For drivers without the app</h2>
+    <p class="gap">Kohra only knows about vehicles running it, but every driver passes a toll plaza. A screen there shows any crash reported before the next plaza.</p>
+    <div class="actions"><a class="button quiet" href="board.html">Open a toll booth screen</a></div>
+  </section>
+
+  <section>
     <h2>What it will not do</h2>
     <p class="gap">Kohra never says a road is clear. It only knows about stops that a phone has reported, so no warning means only that nothing has been reported.</p>
-    <p class="muted gap">Road shape from OpenStreetMap contributors, under the ODbL.</p>
+    <p class="muted gap">Road shape and toll plaza positions from OpenStreetMap contributors, under the ODbL.</p>
   </section>
 </main>
 <script type="module" src="replay.js"></script>

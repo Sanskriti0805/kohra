@@ -14,6 +14,7 @@ Kohra is meant for bus and truck operators on that road. It runs in a phone's br
 2. The service places the stop on the real road, on the correct side.
 3. Every vehicle up to 3 km behind, on that side, gets a spoken Hindi warning.
 4. One stopped vehicle means "slow down". A second one close by means "crash ahead".
+5. A screen at each toll plaza shows any crash reported before the next plaza, for drivers who do not have the app.
 
 The decisions are plain, tested rules (`src/engine.mjs`). There is no AI in them.
 
@@ -25,6 +26,14 @@ The decisions are plain, tested rules (`src/engine.mjs`). There is no AI in them
 - **A stop is resent until it is confirmed.** One vehicle still counts once.
 - **Every check-in repeats the current warning,** so one lost message is not fatal.
 - **A parked phone cannot raise a warning.** The vehicle must have been moving on this road in the last minute.
+
+## Try it
+
+- **One phone:** open the live link and tap "Try a demo drive".
+- **Two phones:** tap "Start on the first phone", then enter its code on the second phone. Stop the first, and the second is warned.
+- **Toll booth screen:** each demo links to a screen showing the same crash, as a toll plaza would.
+
+Demos run in their own rooms, so they can never warn a real driver.
 
 ## Does it help?
 
@@ -83,9 +92,10 @@ npm run simulate   # about 5 minutes
 
 - It only helps vehicles running it, and only works with a phone signal.
 - Someone determined could fake two vehicles. Operator sign-in would be needed before real use.
-- Toll plazas are not mapped yet, so a queue there could raise a warning.
+- Stops within 500 m of the three main toll plazas are ignored, so a crash inside a toll queue would not raise a warning.
+- The toll booth screens run in a browser. Nobody has agreed to install them.
 - It covers the Yamuna Expressway only.
 
 ## Credits
 
-Built for Winter Hacks by Sanskriti Arora, with Claude Code as an AI coding tool. Road shape from OpenStreetMap contributors (ODbL), via OSRM. Fonts: Barlow, Barlow Condensed and Mukta (SIL Open Font License).
+Built for Winter Hacks by Sanskriti Arora, with Claude Code as an AI coding tool. Road shape and toll plaza positions from OpenStreetMap contributors (ODbL), via OSRM and Overpass. Fonts: Barlow, Barlow Condensed and Mukta (SIL Open Font License).

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kohra toll booth screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&family=Mukta:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="board">
+<main>
+  <p id="where"></p>
+  <div id="sign" aria-live="polite">
+    <div id="hindi" lang="hi"></div>
+    <div id="distance" hidden></div>
+    <div id="english"></div>
+    <div id="detail"></div>
+  </div>
+  <p id="advice"></p>
+  <ul id="choose" hidden></ul>
+</main>
+<script src="config.js"></script>
+<script type="module" src="board.js"></script>
+</body>
+</html>

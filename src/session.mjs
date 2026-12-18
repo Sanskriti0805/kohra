@@ -4,7 +4,7 @@ import { createEngine } from './engine.mjs';
 
 const same = (a, b) => typeof a === 'string' && a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
-export function createSession({ road, storeFor, send, operatorKey }) {
+export function createSession({ road, storeFor, send, operatorKey, now }) {
   return async function onMessage(conn, raw) {
     let msg;
     try { msg = JSON.parse(raw); } catch { return; }
@@ -13,9 +13,16 @@ export function createSession({ road, storeFor, send, operatorKey }) {
     const room = msg.room === undefined ? 'live' : /^demo-[a-z0-9]{8}$/.test(msg.room) ? msg.room : null;
     if (!room) return;
     const store = storeFor(room);
-    const engine = createEngine({ road, store, send });
+    const engine = createEngine({ road, store, send, now });
     if (msg.type === 'check-in') return engine.checkIn(conn, msg);
     if (msg.type === 'stopped') return engine.stopped(conn, msg);
+    // Toll booth screens. Open to anyone: it is the same warning drivers get, with no vehicle details.
+    if (msg.type === 'board') {
+      const plaza = road.plazas.find((p) => p.id === msg.plaza);
+      if (!plaza || !road.directions.includes(msg.to)) return;
+      const incidents = await engine.incidentsAhead(msg.to, plaza.m, road.toNextPlaza(msg.to, plaza.m));
+      return send(conn, { type: 'board', plaza: plaza.id, to: msg.to, incidents: incidents.slice(0, 3) });
+    }
     if (msg.type === 'list' || msg.type === 'clear') {
       if (!operatorKey || !same(msg.key, operatorKey)) return send(conn, { type: 'refused' });
       if (msg.type === 'clear') await engine.clear(String(msg.incidentId));
