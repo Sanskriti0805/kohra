@@ -15,6 +15,7 @@ if (pair === 'new') {
 }
 if (!/^\d{6}$/.test(pair ?? '')) pair = null;
 const role = pair ? (query.get('role') === 'ahead' ? 'ahead' : 'behind') : null;
+const badCode = query.has('pair') && !pair;
 const demo = query.has('demo') || query.has('pair');
 const room = pair ? `demo-pr${pair}` : demo ? `demo-${random(8, 'abcdefghijklmnopqrstuvwxyz0123456789')}` : undefined;
 
@@ -34,9 +35,14 @@ function speak(level, m) {
   const key = `${alert.incidentId}:${level}:${step}`;
   if (key === spoken) return;
   spoken = key;
-  const far = m >= 950 ? `${(m / 1000).toFixed(1)} किलोमीटर` : `${Math.round(m / 50) * 50} मीटर`;
-  const line = new SpeechSynthesisUtterance(`सावधान। ${far} ${TEXT[level][0]}`);
-  line.lang = 'hi-IN';
+  // Some phones have no Hindi voice and would stay silent, so those speak English.
+  const voices = speechSynthesis.getVoices();
+  const hindi = !voices.length || voices.some((v) => v.lang.toLowerCase().startsWith('hi'));
+  const [amount, unit] = m >= 950 ? [(m / 1000).toFixed(1), ['किलोमीटर', 'kilometres']] : [Math.round(m / 50) * 50, ['मीटर', 'metres']];
+  const line = new SpeechSynthesisUtterance(hindi
+    ? `सावधान। ${amount} ${unit[0]} ${TEXT[level][0]}`
+    : `Warning. In ${amount} ${unit[1]}. ${TEXT[level][1]}`);
+  line.lang = hindi ? 'hi-IN' : 'en-IN';
   speechSynthesis.cancel();
   speechSynthesis.speak(line);
   navigator.vibrate?.([400, 150, 400]);
@@ -97,9 +103,22 @@ function onPosition(p) {
   render();
 }
 
+// Without location Kohra cannot warn anyone, so say that on the main sign and offer a retry.
+function locationBlocked(watch) {
+  if (watch !== undefined) navigator.geolocation.clearWatch(watch);
+  here = null;
+  $('status').textContent = 'Location is off';
+  $('hindi').textContent = 'लोकेशन बंद है';
+  $('english').textContent = 'Kohra needs your location to warn you. Allow location for this site in your browser settings, then try again.';
+  $('report').hidden = true;
+  $('start').textContent = 'Try again';
+  $('start').hidden = false;
+}
+
 function realDrive() {
+  if (!navigator.geolocation) return locationBlocked();
   let previous = null;
-  navigator.geolocation.watchPosition(({ coords: c, timestamp }) => {
+  const watch = navigator.geolocation.watchPosition(({ coords: c, timestamp }) => {
     if (c.accuracy > 60) { $('status').textContent = 'Waiting for a better GPS signal'; return; }
     let { speed, heading } = c;
     if (previous && (speed === null || !Number.isFinite(heading))) {
@@ -111,7 +130,7 @@ function realDrive() {
     }
     previous = { lat: c.latitude, lon: c.longitude, at: timestamp };
     onPosition({ lat: c.latitude, lon: c.longitude, speed: Math.min(220, (speed ?? 0) * 3.6), heading });
-  }, (e) => { $('status').textContent = e.code === 1 ? 'Location is blocked. Allow it in your browser settings.' : 'No GPS signal'; }, { enableHighAccuracy: true, maximumAge: 0 });
+  }, (e) => { if (e.code === 1) locationBlocked(watch); else $('status').textContent = 'No GPS signal yet'; }, { enableHighAccuracy: true, maximumAge: 0 });
 }
 
 // The demo drives a pretend vehicle down the real road, against the real service.
@@ -174,7 +193,7 @@ $('start').onclick = async () => {
   $('distance').hidden = true;
   speechSynthesis.speak(new SpeechSynthesisUtterance('')); // phones only allow speech after a tap
   try { await navigator.wakeLock?.request('screen'); } catch { /* the screen may dim */ }
-  send = connect(room, onMessage, (up) => { online = up; render(); });
+  send ??= connect(room, onMessage, (up) => { online = up; render(); });
   $('status').textContent = 'Finding your position';
   if (demo) demoDrive(); else realDrive();
 };
@@ -187,7 +206,16 @@ setInterval(() => {
   render();
 }, 500);
 
-if (pair) {
+if (badCode) {
+  $('status').textContent = 'Two-phone demo';
+  $('hindi').textContent = 'कोड सही नहीं है';
+  $('english').textContent = 'That code should be 6 digits. Go back and enter the code shown on the first phone.';
+  $('start').hidden = true;
+  $('board').textContent = 'Back to Kohra';
+  $('board').href = './#try';
+  $('board').target = '';
+  $('board').hidden = false;
+} else if (pair) {
   $('status').textContent = `Two-phone demo, vehicle ${role}`;
   $('distance').textContent = pair;
   $('distance').hidden = false;

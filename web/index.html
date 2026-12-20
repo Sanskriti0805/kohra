@@ -3,61 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kohra: warn the vehicles behind</title>
-  <meta name="description" content="When a vehicle stops suddenly in fog, Kohra warns the ones coming up behind it.">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&family=Mukta:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <title>Kohra: warn the drivers behind a crash in fog</title>
+  <meta name="description" content="When a vehicle stops suddenly in fog on the Yamuna Expressway, Kohra warns every driver up to 3 km behind it, aloud, in Hindi.">
+  <meta property="og:title" content="Kohra: warn the drivers behind a crash in fog">
+  <meta property="og:description" content="When a vehicle stops suddenly in fog, Kohra warns every driver up to 3 km behind it, aloud, in Hindi. Built on AWS.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M16 6 27 25H5z' fill='%23f5a300'/%3E%3Crect x='14.7' y='13' width='2.6' height='6.5' fill='%23111'/%3E%3Crect x='14.7' y='21' width='2.6' height='2.4' fill='%23111'/%3E%3C/svg%3E">  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@500;700&display=swap">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
+<header class="nav">
+  <a class="brand" href="./">Kohra <span lang="hi">कोहरा</span></a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#results">Results</a>
+    <a href="https://github.com/Sanskriti0805/kohra">GitHub</a>
+  </nav>
+  <a class="button small" href="driver.html?demo">Try the demo</a>
+</header>
+
 <main>
-  <h1>In fog, drivers hit crashes they cannot see.</h1>
-  <p class="lead">On 16 December 2025, vehicles on the Yamuna Expressway kept driving into a pile-up hidden by fog. Thirteen people died. Kohra warns the drivers behind within seconds.</p>
-  <div class="actions"><a class="button" href="driver.html?demo">Try a demo drive</a><a class="button quiet" href="driver.html">Open the driver screen</a></div>
-
-  <section>
-    <h2>The same fog, the same traffic</h2>
-    <p class="gap">A simulated pile-up with 50 metres of visibility. Vehicles drive from right to left, towards a crash at the left edge.</p>
-    <div class="strip"><header><span>Without Kohra</span><span class="count" id="count-a"></span></header><canvas id="a" role="img" aria-label="Simulated road without Kohra"></canvas></div>
-    <div class="strip"><header><span>With Kohra in 30% of vehicles</span><span class="count" id="count-b"></span></header><canvas id="b" role="img" aria-label="Simulated road with Kohra"></canvas></div>
-    <div class="scale"><span>Crash</span><span>2.5 km behind</span></div>
-    <div class="actions"><button id="play">Play</button><input id="time" type="range" min="0" value="0" step="0.1" aria-label="Time in the replay"><span class="count" id="clock"></span></div>
-    <p class="muted gap"><span class="key" style="background:#dfe7ea;outline:1px solid var(--muted)"></span>Driving &nbsp; <span class="key" style="background:var(--amber)"></span>Warned &nbsp; <span class="key" style="background:#ff4b59"></span>Crashed</p>
-  </section>
-
-  <section>
-    <h2>How much it helps</h2>
-    <p class="gap" id="summary"></p>
-    <div class="scroll"><table><thead><tr><th>Vehicles using Kohra</th><th>Crashes after the first</th><th>At 40 km/h or more</th><th>First warning</th></tr></thead><tbody id="rows"></tbody></table></div>
-    <p class="muted gap">This is a simulation, not a road trial. It assumes 3 in 10 drivers ignore the warning, and includes GPS error and network delay. The assumptions are listed in the code.</p>
-  </section>
-
-  <section>
-    <h2>Try it with two phones</h2>
-    <p class="gap">One phone is the vehicle ahead and the other is 1.8 km behind. Stop the first, and the second is warned aloud in Hindi.</p>
+  <section class="hero">
+    <p class="eyebrow">Winter Hacks 2026 · Runs on AWS</p>
+    <h1>Warn the drivers behind a crash in fog.</h1>
+    <p class="lead">When a vehicle stops suddenly on the Yamuna Expressway, Kohra warns every driver up to 3 km behind it, aloud, in Hindi. It runs in a phone's browser.</p>
     <div class="actions">
-      <a class="button" href="driver.html?pair=new">Start on the first phone</a>
-      <form class="join" action="driver.html">
-        <label for="code">Code from the first phone</label>
-        <input id="code" name="pair" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required>
-        <input type="hidden" name="role" value="behind">
-        <button class="quiet">Join on the second phone</button>
-      </form>
+      <a class="button" href="driver.html?demo">Try the demo</a>
+      <a class="text-link" href="#try">Try it with two phones</a>
     </div>
   </section>
 
-  <section>
-    <h2>For drivers without the app</h2>
-    <p class="gap">Kohra only knows about vehicles running it, but every driver passes a toll plaza. A screen there shows any crash reported before the next plaza.</p>
-    <div class="actions"><a class="button quiet" href="board.html">Open a toll booth screen</a></div>
+  <section class="replay" aria-label="Simulated pile-up, with and without Kohra">
+    <div class="replay-head"><strong>The same fog, the same traffic</strong><span>Simulated pile-up, 50 m visibility. Vehicles drive right to left.</span></div>
+    <div class="strip"><header><span>Without Kohra</span><span class="count" id="count-a"></span></header><canvas id="a" role="img" aria-label="Simulated road without Kohra"></canvas></div>
+    <div class="strip"><header><span>With Kohra in 30% of vehicles</span><span class="count" id="count-b"></span></header><canvas id="b" role="img" aria-label="Simulated road with Kohra"></canvas></div>
+    <div class="scale"><span>Crash</span><span>2.5 km behind</span></div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <input id="time" type="range" min="0" value="0" step="0.1" aria-label="Time in the replay">
+      <span class="count" id="clock"></span>
+    </div>
+    <p class="legend"><span class="key" style="background:#dfe7ea"></span>Driving <span class="key" style="background:#f5a300"></span>Warned <span class="key" style="background:#ff4b59"></span>Crashed</p>
   </section>
 
-  <section>
-    <h2>What it will not do</h2>
-    <p class="gap">Kohra never says a road is clear. It only knows about stops that a phone has reported, so no warning means only that nothing has been reported.</p>
-    <p class="muted gap">Road shape and toll plaza positions from OpenStreetMap contributors, under the ODbL.</p>
+  <section class="stats">
+    <div><strong>0.4 s</strong><span>from a reported stop to the warning behind it. Median, measured on AWS.</span></div>
+    <div><strong id="stat-fewer">55%</strong><span>fewer follow-on crashes in simulation, with 3 in 10 vehicles using it.</span></div>
+    <div><strong>3 km</strong><span>how far back the warning reaches, on the same side of the road only.</span></div>
+  </section>
+
+  <section class="split">
+    <h2>The problem</h2>
+    <div>
+      <p>On 16 December 2025, a crash in dense fog on the Yamuna Expressway became a 19-vehicle pile-up. Thirteen people died. Vehicles kept arriving at a crash their drivers could not see.</p>
+      <p class="muted"><a href="https://timesofindia.indiatimes.com/city/agra/13-burnt-to-death-on-yamuna-e-way-as-19-vehicles-caught-in-pile-up-due-to-fog/articleshow/126014801.cms">Times of India, 16 December 2025</a></p>
+    </div>
+  </section>
+
+  <section class="split" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>A phone notices the stop.</strong> It spots a sudden stop by itself and reports it at once, then keeps resending until the report is confirmed.</li>
+      <li><strong>The service finds who is behind.</strong> It places the stop on the real road and picks out the vehicles up to 3 km back, on that side only.</li>
+      <li><strong>They hear it in Hindi.</strong> One stopped vehicle means "slow down". A second one close by means "crash ahead".</li>
+    </ol>
+  </section>
+
+  <section class="split" id="results">
+    <h2>Does it help?</h2>
+    <div>
+      <p id="summary"></p>
+      <div class="scroll"><table><thead><tr><th>Vehicles using Kohra</th><th>Crashes after the first</th><th>At 40 km/h or more</th><th>First warning</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="muted">This is a simulation, not a road trial. It assumes 3 in 10 drivers ignore the warning, and includes GPS error and network delay. It helps less in very thick fog. Every assumption is in the code.</p>
+    </div>
+  </section>
+
+  <section class="split" id="try">
+    <h2>Try it</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>With two phones</h3>
+        <p>One phone is the vehicle ahead, the other is 1.8 km behind. Stop the first and the second is warned aloud.</p>
+        <a class="button" href="driver.html?pair=new">Start on the first phone</a>
+        <form class="join" action="driver.html">
+          <label for="code">Code from the first phone</label>
+          <input id="code" name="pair" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="6 digits" required>
+          <input type="hidden" name="role" value="behind">
+          <button class="button ghost">Join on the second phone</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>At a toll plaza</h3>
+        <p>Kohra only knows about vehicles running it, but every driver passes a toll plaza. A screen there shows any crash reported before the next plaza.</p>
+        <a class="button ghost" href="board.html">Open a toll booth screen</a>
+        <p class="muted small-print">The <a href="driver.html">real driver screen</a> uses your location, and only works on the Yamuna Expressway.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2>What it won't do</h2>
+    <ul class="plain">
+      <li><strong>It never says the road is clear.</strong> No warning only means nothing has been reported.</li>
+      <li><strong>It only hears from vehicles running it,</strong> and it needs a phone signal.</li>
+      <li><strong>Moving traffic cannot close a crash.</strong> Only an operator can.</li>
+      <li><strong>It has not been tested on a real road.</strong> The numbers above come from simulation and from tests against the live service.</li>
+    </ul>
+  </section>
+
+  <section class="split">
+    <h2>Built on AWS</h2>
+    <div>
+      <ul class="tags"><li>API Gateway WebSockets</li><li>Lambda</li><li>DynamoDB</li><li>Amplify Hosting</li></ul>
+      <p>The safety decisions are plain rules with tests. There is no AI in them.</p>
+      <p><a class="text-link" href="https://github.com/Sanskriti0805/kohra">Read the code on GitHub</a></p>
+    </div>
   </section>
 </main>
+
+<footer>
+  <span>Built by Sanskriti Arora for Winter Hacks 2026.</span>
+  <span>Road shape and toll plaza positions from OpenStreetMap contributors, under the ODbL.</span>
+</footer>
 <script type="module" src="replay.js"></script>
 </body>
 </html>

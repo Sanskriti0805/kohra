@@ -4,7 +4,7 @@ const RANGE = 2500;
 const COLOURS = ['#dfe7ea', '#f5a300', '#ff4b59'];
 const last = data.without.length - 1;
 $('time').max = last;
-let t = 0, playing = false, before = 0;
+let t = Math.max(0, data.crashAt - 5), playing = false, before = 0;
 
 function draw(canvas, frames, counter) {
   const ratio = devicePixelRatio || 1;
@@ -55,8 +55,10 @@ addEventListener('resize', show);
 const { runs, main } = data.results;
 const third = main.find((r) => r.adoption === 0.3);
 $('summary').textContent = `Across ${runs} simulated pile-ups, with Kohra in 3 of every 10 vehicles, there were ${third.fewerCrashesPct}% fewer follow-on crashes.`;
+$('stat-fewer').textContent = `${third.fewerCrashesPct}%`;
 for (const r of main) {
   const row = $('rows').insertRow();
   for (const text of [r.adoption ? `${r.adoption * 100}%` : 'None', r.crashes, r.severe, r.medianSecondsToFirstWarning === null ? 'No warning' : `${r.medianSecondsToFirstWarning} s`]) row.insertCell().textContent = text;
 }
 show();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $('play').click();
